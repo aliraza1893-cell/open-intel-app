@@ -97,7 +97,7 @@ with tab3:
             with st.spinner("Checking, this may take a minute or two......"):
             result = subprocess.run(
                 ["holehe", email, "--only-used"],
-                capture_output=True, text=True, timeout=300
+                capture_output=True, text=True, timeout=300 
             )
             found = [line.strip() for line in result.stdout.splitlines() if "[+]" in line]
 
