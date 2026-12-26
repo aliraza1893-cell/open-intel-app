@@ -92,18 +92,18 @@ with tab3:
     if st.button("Check", key="email_btn"):
         if "@" not in email:
             st.warning("Please enter a valid email")
-        else:
-            import subprocess, sys
-            with st.spinner("Checking, this may take a minute or two......"):
-                result = subprocess.run(
-                    ["holehe", email, "--only-used"],
-                    capture_output=True, text=True, timeout=300
-                )
-                        found = [line.strip() for line in result.stdout.splitlines() if "[+]" in line]
+            else:
+        import subprocess, sys
+        with st.spinner("Checking, this may take a minute or two......"):
+            result = subprocess.run(
+                ["holehe", email, "--only-used"],
+                capture_output=True, text=True, timeout=300
+            )
             found = [line.strip() for line in result.stdout.splitlines() if "[+]" in line]
-if found:
-    st.success(f"Found on {len(found)} websites:")
-    for line in found:
-        st.write("✅", line.replace("[+]", "").strip())
-else:
-    st.info("No accounts found for this email.")
+
+        if found:
+            st.success(f"Found on {len(found)} websites:")
+            for line in found:
+                st.write("✅", line.replace("[+]", "").strip())
+        else:
+            st.info("No accounts found for this email.")
