@@ -99,9 +99,10 @@ with tab3:
                     ["holehe", email, "--only-used"],
                     capture_output=True, text=True, timeout=300
                 )
-            if result.stdout:
-                st.code(result.stdout)
+                        found = [line.strip() for line in result.stdout.splitlines() if "[+]" in line]
+            if found:
+                st.success(f"Found on {len(found)} websites:")
+                for line in found:
+                    st.write("✅", line.replace("[+]", "").strip())
             else:
-                st.info("No Account Found.")
-            if result.stderr:
-                st.error(result.stderr)
+                st.info("No accounts found for this email.")
