@@ -23,6 +23,7 @@ with tab1:
             found_secrets = []
             patterns = {
                 "AWS Access Key": r"AKIA[0-9A-Z]{16}",
+"Hardcoded Password": r"password\s*=\s*['\"][^'\"]+['\"]",
                 "Generic API Key": r"api[_-]?key[^\w\n]*['\"]?([0-9a-zA-Za-z_-]{16,})",
                 "Environment Secret": r"SECRET[^\w\n]*['\"]?([0-9a-zA-Za-z_-]{16,})"
             }
