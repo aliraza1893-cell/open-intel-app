@@ -7,7 +7,7 @@ st.set_page_config(page_title="Exposed Secrets & Threat Intel Scanner", layout="
 
 st.title("🛡️ Exposed Secrets & Threat Intel Scanner")
 
-tab1, tab2 = st.tabs(["🔑 Cloud Secrets Finder", "📡 Threat Infrastructure Intel"])
+tab1, tab2, tab3 = st.tabs(["🔑 Cloud Secrets Finder", "📡 Threat Infrastructure Intel", "📧 Email Checker"])
 
 # ==========================================
 # TAB 1: Cloud Secrets Finder (New Feature)
