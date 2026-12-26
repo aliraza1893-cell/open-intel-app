@@ -85,16 +85,16 @@ with tab2:
             st.warning("Please enter a Target Domain or URL.")
 with tab3:
     st.subheader("📧 Email Checker")
-    st.write("Email likho, pata karo ye kin websites par registered hai.")
+    st.write("Enter an email to check where it is registered.")
 
-    email = st.text_input("Email likho", placeholder="example@gmail.com", key="email_input")
+    email = st.text_input("Enter Email", placeholder="example@gmail.com", key="email_input")
 
-    if st.button("Check Karo", key="email_btn"):
+    if st.button("Check", key="email_btn"):
         if "@" not in email:
-            st.warning("Sahi email likho dost")
+            st.warning("Please enter a valid email")
         else:
             import subprocess, sys
-            with st.spinner("Check ho raha hai, ek do minute lag sakte hain..."):
+            with st.spinner("Checking, this may take a minute or two......"):
                 result = subprocess.run(
                     [sys.executable, "-m", "holehe", email, "--only-used"],
                     capture_output=True, text=True, timeout=300
@@ -102,6 +102,6 @@ with tab3:
             if result.stdout:
                 st.code(result.stdout)
             else:
-                st.info("Koi site nahi mili, ya check ruk gaya.")
+                st.info("No Account Found.")
             if result.stderr:
                 st.error(result.stderr)
