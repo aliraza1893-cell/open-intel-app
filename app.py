@@ -83,3 +83,25 @@ with tab2:
                 st.error(f"Could not resolve Hostname for {target_raw}")
         else:
             st.warning("Please enter a Target Domain or URL.")
+with tab3:
+    st.subheader("📧 Email Checker")
+    st.write("Email likho, pata karo ye kin websites par registered hai.")
+
+    email = st.text_input("Email likho", placeholder="example@gmail.com", key="email_input")
+
+    if st.button("Check Karo", key="email_btn"):
+        if "@" not in email:
+            st.warning("Sahi email likho dost")
+        else:
+            import subprocess, sys
+            with st.spinner("Check ho raha hai, ek do minute lag sakte hain..."):
+                result = subprocess.run(
+                    [sys.executable, "-m", "holehe", email, "--only-used"],
+                    capture_output=True, text=True, timeout=300
+                )
+            if result.stdout:
+                st.code(result.stdout)
+            else:
+                st.info("Koi site nahi mili, ya check ruk gaya.")
+            if result.stderr:
+                st.error(result.stderr)
