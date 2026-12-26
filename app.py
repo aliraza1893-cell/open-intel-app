@@ -82,3 +82,4 @@ with tab2:
                 st.error(f"Could not resolve Hostname for {target_raw}")
         else:
             st.warning("Please enter a Target Domain or URL.")
+"Hardcoded Password": r"(?i)password\s*=\s*['\"][^'\"]+['\"]",
