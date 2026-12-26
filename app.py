@@ -100,9 +100,10 @@ with tab3:
                     capture_output=True, text=True, timeout=300
                 )
                         found = [line.strip() for line in result.stdout.splitlines() if "[+]" in line]
-            if found:
-                st.success(f"Found on {len(found)} websites:")
-                for line in found:
-                    st.write("✅", line.replace("[+]", "").strip())
-            else:
-                st.info("No accounts found for this email.")
+            found = [line.strip() for line in result.stdout.splitlines() if "[+]" in line]
+if found:
+    st.success(f"Found on {len(found)} websites:")
+    for line in found:
+        st.write("✅", line.replace("[+]", "").strip())
+else:
+    st.info("No accounts found for this email.")
