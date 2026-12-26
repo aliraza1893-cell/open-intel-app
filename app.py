@@ -96,7 +96,7 @@ with tab3:
             import subprocess, sys
             with st.spinner("Checking, this may take a minute or two......"):
                 result = subprocess.run(
-                    [sys.executable, "-m", "holehe", email, "--only-used"],
+                    ["holehe", email, "--only-used"],
                     capture_output=True, text=True, timeout=300
                 )
             if result.stdout:
