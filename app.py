@@ -92,9 +92,9 @@ with tab3:
     if st.button("Check", key="email_btn"):
         if "@" not in email:
             st.warning("Please enter a valid email")
-            else:
-        import subprocess, sys
-        with st.spinner("Checking, this may take a minute or two......"):
+        else:
+            import subprocess, sys
+            with st.spinner("Checking, this may take a minute or two......"):
             result = subprocess.run(
                 ["holehe", email, "--only-used"],
                 capture_output=True, text=True, timeout=300
